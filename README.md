@@ -1,4 +1,4 @@
-<p align="center"><img src="public/icons/icon-192.png" width="96" alt="TimerBJJ icon"></p>
+<p align="center"><img src="public/icons/no-192.png" width="96" alt="TimerBJJ icon"></p>
 
 # TimerBJJ
 

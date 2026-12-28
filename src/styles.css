@@ -1,16 +1,21 @@
 :root {
-  /* Verde do tatame para o round, cinza para o descanso */
-  --bg: #090c0d;
-  --panel: #14181a;
-  --panel-2: #1e2427;
-  --text: #f4f5f6;
-  --muted: #9aa1a6;
-  --accent: #11804a;
-  --silver: #d9dadf;
+  /* Round na cor da academia (amarelo de fábrica), descanso em preto.
+     --on-accent, --accent-ink e --marca-op são calculados em lib/cor.ts */
+  --bg: #15130a;
+  --panel: #232015;
+  --panel-2: #353020;
+  --line: #474130;
+  --text: #ffffff;
+  --muted: #bdb8a6;
+  --accent: #ffd21f;
+  --on-accent: #15130a;
+  --accent-ink: #ffd21f;
+  --marca-op: 1;
+  --silver: #ffffff;
   --danger: #ff6b6b;
   --work: var(--accent);
-  --rest: #aeb4ba;
-  --prep: #5b666d;
+  --rest: #ffffff;
+  --prep: #8d8671;
   --radius: 0.9rem;
 }
 
@@ -30,7 +35,7 @@ body,
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -52,8 +57,6 @@ h2 {
   font-size: 1.1rem;
   color: var(--muted);
   margin: 1.4rem 0 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .muted {
@@ -78,7 +81,7 @@ h2 {
   transition: transform 0.08s, background 0.12s;
 }
 .btn:hover {
-  background: #2a2a37;
+  background: #474130;
 }
 .btn:focus-visible,
 .chip:focus-visible,
@@ -96,7 +99,7 @@ select:focus-visible {
 }
 .btn.primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .btn.primary:hover {
   filter: brightness(1.12);
@@ -107,7 +110,7 @@ select:focus-visible {
 }
 .btn.ghost {
   background: transparent;
-  border-color: #33333f;
+  border-color: #575039;
 }
 .btn.small {
   padding: 0.4rem 0.7rem;
@@ -175,7 +178,7 @@ select:focus-visible {
 }
 .tile {
   appearance: none;
-  border: 2px solid #2a2a36;
+  border: 2px solid var(--line);
   background: var(--panel);
   color: var(--text);
   font: inherit;
@@ -247,7 +250,7 @@ select {
   font: inherit;
   color: var(--text);
   background: var(--panel);
-  border: 2px solid #2d2d3a;
+  border: 2px solid var(--line);
   border-radius: var(--radius);
   padding: 0.7rem 1rem;
   width: 100%;
@@ -263,7 +266,7 @@ textarea {
 }
 .chip {
   appearance: none;
-  border: 2px solid #2d2d3a;
+  border: 2px solid var(--line);
   background: var(--panel);
   color: var(--text);
   font: inherit;
@@ -273,7 +276,7 @@ textarea {
 }
 .chip.on {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--accent);
   font-weight: 700;
 }
@@ -282,7 +285,7 @@ textarea {
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 50%;
-  border: 3px solid #2d2d3a;
+  border: 3px solid var(--line);
   cursor: pointer;
 }
 .swatch.on {
@@ -326,24 +329,27 @@ textarea {
   display: flex;
   flex-direction: column;
   padding: 1.2rem 2rem 1.5rem;
-  transition: background 0.25s;
-  background: #090c0d;
+  /* --tinta: texto e faixa. --chao: fundo da tela */
+  --chao: var(--bg);
+  --tinta: #ffffff;
+  background: var(--chao);
+  color: var(--tinta);
 }
 .run.k-work {
-  background: linear-gradient(rgba(6, 10, 8, 0.42), rgba(6, 10, 8, 0.82)), var(--accent);
+  --chao: var(--accent);
+  --tinta: var(--on-accent);
 }
-.run.k-rest {
-  background: radial-gradient(circle at 50% 40%, #2c3135, #0b0d0e 75%);
-}
-.run.k-prep {
-  background: radial-gradient(circle at 50% 40%, #1f282d, #090c0d 75%);
-}
+.run.k-rest,
 .run.k-done {
-  background: radial-gradient(circle at 50% 40%, #3a3f44, #0b0d0e 75%);
+  --tinta: var(--accent-ink);
 }
+/* Últimos 3 segundos: o tempo inverte as cores, dá para notar do outro lado do tatame */
 .run.warn .run-time {
-  color: #ffffff;
-  text-shadow: 0 0 0.35em #ffffffaa;
+  background: var(--tinta);
+  color: var(--chao);
+  padding: 0 0.06em;
+  margin: 0 -0.06em;
+  border-radius: 0.06em;
 }
 .run-top {
   display: flex;
@@ -352,7 +358,7 @@ textarea {
   gap: 1rem;
 }
 .run-name {
-  color: var(--muted);
+  font-weight: 600;
   font-size: 1.1rem;
 }
 .run-center {
@@ -367,12 +373,12 @@ textarea {
 .run-label {
   font-size: clamp(1.6rem, 5vw, 5rem);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 .run-sub {
   font-size: clamp(1rem, 2.2vw, 2.2rem);
-  color: var(--muted);
+  font-weight: 600;
 }
 .run-time {
   font-size: clamp(5rem, 24vw, 30rem);
@@ -381,18 +387,63 @@ textarea {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
-.bar {
-  width: min(80vw, 70rem);
-  height: 0.8rem;
-  background: #ffffff22;
-  border-radius: 99px;
+/* O tempo como faixa: o nó anda, a parte cheia é o que falta */
+.faixa {
+  position: relative;
   overflow: hidden;
+  width: 100%;
+  height: 4.6rem;
+  margin-top: 0.6rem;
 }
-.bar-fill {
-  height: 100%;
-  background: var(--silver);
-  transform-origin: left;
+.faixa-trilho,
+.faixa-resto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.5rem;
+  height: 1.7rem;
+  background: var(--tinta);
+}
+.faixa-trilho {
+  opacity: 0.2;
+}
+.faixa-resto {
+  transform-origin: right;
   transition: transform 0.12s linear;
+}
+.faixa-graus {
+  position: absolute;
+  right: 1.6rem;
+  top: 0.5rem;
+  height: 1.7rem;
+  display: flex;
+}
+.faixa-graus i {
+  width: 0.4rem;
+  margin-left: 0.55rem;
+  background: var(--chao);
+  opacity: 0.28;
+}
+.faixa-graus i.on {
+  opacity: 1;
+}
+.faixa-curso {
+  position: absolute;
+  left: 0;
+  right: 5rem;
+  top: 0;
+}
+.faixa-anda {
+  transition: transform 0.12s linear;
+}
+/* O contorno na cor do fundo separa o nó da faixa */
+.faixa-no {
+  display: block;
+  width: 5rem;
+  height: 4.4rem;
+  stroke: var(--chao);
+  stroke-width: 5;
+  paint-order: stroke;
 }
 .run-next {
   font-size: clamp(1rem, 2.4vw, 2.4rem);
@@ -406,8 +457,7 @@ textarea {
 }
 .run-phrase {
   font-size: clamp(1rem, 1.9vw, 1.9rem);
-  font-style: italic;
-  color: #ffffffaa;
+  color: var(--muted);
   max-width: 60rem;
 }
 .run-controls {
@@ -497,7 +547,7 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 .board-time.live {
-  color: #5fd39a;
+  color: var(--accent-ink);
 }
 .board-result {
   font-weight: 800;
@@ -521,8 +571,8 @@ textarea {
   min-height: 100vh;
 }
 .rail {
-  background: #0d1112ee;
-  border-right: 1px solid #242b2e;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
   padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
@@ -575,9 +625,7 @@ textarea {
   padding: 2rem 3rem;
 }
 .hero-kicker {
-  color: #5fd39a;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  color: var(--accent-ink);
   font-weight: 700;
 }
 .hero-title {
@@ -600,15 +648,13 @@ textarea {
   align-items: flex-start;
   min-width: 0;
 }
-.run-main .bar {
-  width: 100%;
-}
 .run-main .run-time {
   font-size: clamp(5rem, 20vw, 26rem);
 }
 .run-side {
-  background: #00000055;
-  border: 1px solid #ffffff18;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--line);
   border-radius: 1.2rem;
   padding: 1rem 1.2rem;
   display: flex;
@@ -651,7 +697,9 @@ textarea {
 }
 .run-controls {
   justify-content: flex-start;
-  background: #00000055;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--line);
   border-radius: 1.2rem;
   padding: 0.7rem;
   margin-top: 1rem;
@@ -663,7 +711,7 @@ textarea {
   }
   .rail {
     border-right: 0;
-    border-bottom: 1px solid #23232e;
+    border-bottom: 1px solid var(--line);
   }
   .rail-nav {
     flex-direction: row;
@@ -690,20 +738,59 @@ textarea {
   position: relative;
   overflow: hidden;
 }
-.hero::before {
-  content: '';
-  position: absolute;
-  right: -4rem;
-  top: 50%;
-  width: min(42vw, 38rem);
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  background: url('/logo.png') center / contain no-repeat;
-  opacity: 0.1;
-  pointer-events: none;
+/* Abertura clara, com o nó da faixa grande. Com imagem de fundo da academia, continua escura. */
+.app:not(.com-fundo) .hero {
+  background: #ffffff;
+  color: #15130a;
+}
+.app:not(.com-fundo) .hero .hero-kicker,
+.app:not(.com-fundo) .hero .muted {
+  color: #5c5742;
+}
+.app:not(.com-fundo) .hero .btn {
+  background: #ebe9e1;
+  color: #15130a;
+}
+.app:not(.com-fundo) .hero .btn.primary {
+  background: #15130a;
+  color: var(--accent-ink);
+}
+.app:not(.com-fundo) .hero .btn:focus-visible {
+  outline-color: #15130a;
+  outline-offset: 4px;
 }
 .hero > * {
   position: relative;
+}
+.hero > .hero-no {
+  position: absolute;
+  right: -3rem;
+  top: 50%;
+  width: min(44vw, 40rem);
+  transform: translateY(-50%);
+  color: var(--accent);
+  opacity: var(--marca-op);
+  pointer-events: none;
+}
+.com-fundo .hero > .hero-no {
+  opacity: 0.14;
+}
+.rail .brand .logo,
+.page .logo {
+  color: var(--accent-ink);
+}
+.run-top .brand-text span {
+  color: inherit;
+}
+.run-top .btn.ghost {
+  color: inherit;
+  border-color: currentColor;
+}
+.run-top .btn.ghost:hover {
+  background: transparent;
+}
+.run-top .btn:focus-visible {
+  outline-color: var(--tinta);
 }
 .run-top .logo {
   height: 3.6rem;
@@ -719,7 +806,9 @@ textarea {
   gap: 0.35em;
   font-size: 0.7rem;
   color: var(--muted);
-  opacity: 0.7;
+  background: var(--bg);
+  border-radius: 99px;
+  padding: 0.35rem 0.7rem;
   text-decoration: none;
 }
 .credit:hover {
@@ -756,7 +845,7 @@ textarea {
   padding: 0.45rem 0.75rem;
   border: 1px solid #ffffff20;
   border-radius: 999px;
-  background: #090c0dbb;
+  background: #15130a;
   color: #c4c9cd;
   font-size: clamp(0.65rem, 0.85vw, 0.82rem);
   letter-spacing: 0.025em;
@@ -771,7 +860,7 @@ textarea {
 .run-credit:hover {
   color: #fff;
   border-color: #ffffff55;
-  background: #14181aee;
+  background: #353020;
 }
 @media (max-width: 600px) {
   /* No celular o selo entra no fim da tela em vez de flutuar sobre os botões */
@@ -807,7 +896,7 @@ textarea {
 }
 .metodo {
   background: var(--panel);
-  border: 1px solid #242b2e;
+  border: 1px solid var(--line);
   border-radius: 1.1rem;
   padding: 0.2rem 1.2rem 1rem;
   margin-top: 1rem;
@@ -840,7 +929,7 @@ textarea {
 }
 .doacao {
   background: var(--panel);
-  border: 1px solid #242b2e;
+  border: 1px solid var(--line);
   border-radius: 1.1rem;
   padding: 1.2rem;
   display: flex;
@@ -880,7 +969,7 @@ textarea {
 }
 #sobre {
   background: var(--bg);
-  border-top: 1px solid #242b2e;
+  border-top: 1px solid var(--line);
   padding: 3rem 1.5rem 4rem;
   line-height: 1.6;
 }
@@ -901,10 +990,10 @@ textarea {
 }
 #sobre p {
   margin: 0 0 0.8rem;
-  color: #c5cbcf;
+  color: #dedaca;
 }
 #sobre a {
-  color: #7fdcae;
+  color: var(--accent-ink);
 }
 
 /* ---------- Placar: botões em grade, iguais dos dois lados ---------- */
@@ -1168,5 +1257,44 @@ textarea {
     flex: 1 1 auto;
     padding: 0.4rem 0.6rem;
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .faixa {
+    height: 3.6rem;
+  }
+  .faixa-trilho,
+  .faixa-resto,
+  .faixa-graus {
+    height: 1.3rem;
+    top: 0.4rem;
+  }
+  .faixa-no {
+    width: 3.9rem;
+    height: 3.43rem;
+  }
+  .faixa-curso {
+    right: 3.9rem;
+  }
+  .hero > .hero-no {
+    top: 0.5rem;
+    right: -2rem;
+    width: 52vw;
+    transform: none;
+  }
+  .hero {
+    padding-top: 9rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .faixa {
+    margin-top: 0;
+    flex: none;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .run-grid {
+    margin-top: 1rem;
   }
 }

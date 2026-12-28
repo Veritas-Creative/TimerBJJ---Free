@@ -1,6 +1,6 @@
 import { tr } from '../lib/i18n'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Brand } from '../components/ui'
+import { Brand, No } from '../components/ui'
 import { playEnd, playPhaseStart, playTick, unlockAudio } from '../lib/audio'
 import {
   TEMPLATES,
@@ -119,6 +119,28 @@ function useResolved(kind: 'timer' | 'playlist' | 'tv', id: string) {
   return resolved
 }
 
+/** O tempo é uma faixa: o nó anda até o fim, e cada round concluído vira um risquinho na ponta. */
+function Faixa({ progress, graus, feitos }: { progress: number; graus: number; feitos: number }) {
+  return (
+    <div className="faixa" aria-hidden>
+      <div className="faixa-trilho" />
+      <div className="faixa-resto" style={{ transform: `scaleX(${1 - progress})` }} />
+      {graus > 1 && graus <= 12 && (
+        <div className="faixa-graus">
+          {Array.from({ length: graus }, (_, i) => (
+            <i key={i} className={i < feitos ? 'on' : ''} />
+          ))}
+        </div>
+      )}
+      <div className="faixa-curso">
+        <div className="faixa-anda" style={{ transform: `translateX(${progress * 100}%)` }}>
+          <No className="faixa-no" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Run({ kind, id }: { kind: 'timer' | 'playlist' | 'tv'; id: string }) {
   const resolved = useResolved(kind, id)
   const [settings] = useSettings()
@@ -170,6 +192,7 @@ export default function Run({ kind, id }: { kind: 'timer' | 'playlist' | 'tv'; i
   const queue = phases.slice(state.index, state.index + 6)
   const lastThree = running && !phase.open && secs > 0 && secs <= 3
   const progress = phase.open ? 0 : Math.min(1, state.elapsedMs / (phase.seconds * 1000))
+  const feitos = state.done || phase.kind === 'rest' ? phase.round : Math.max(0, phase.round - 1)
   const started = state.index > 0 || state.elapsedMs > 0
 
   const fullscreen = () => {
@@ -204,9 +227,7 @@ export default function Run({ kind, id }: { kind: 'timer' | 'playlist' | 'tv'; i
             {formatTime(secs)}
           </div>
           {!phase.open && (
-            <div className="bar" aria-hidden>
-              <div className="bar-fill" style={{ transform: `scaleX(${1 - progress})` }} />
-            </div>
+            <Faixa progress={progress} graus={phase.totalRounds} feitos={feitos} />
           )}
         </section>
 

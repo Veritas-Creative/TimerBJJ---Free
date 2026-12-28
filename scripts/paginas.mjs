@@ -19,7 +19,7 @@ for (const [l, p] of Object.entries(P)) {
     ...alternates.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}" />`),
     `<meta property="og:type" content="website" /><meta property="og:site_name" content="TimerBJJ" />`,
     `<meta property="og:title" content="${esc(p.t)}" /><meta property="og:description" content="${esc(p.d)}" />`,
-    `<meta property="og:url" content="${url(l)}" /><meta property="og:image" content="${SITE}/og.png" />`,
+    `<meta property="og:url" content="${url(l)}" /><meta property="og:image" content="${SITE}/og-2.png" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<script type="application/ld+json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ')

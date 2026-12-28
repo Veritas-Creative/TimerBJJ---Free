@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { AMARELO, VERDE_ANTIGO } from './cor'
 import { DEFAULT_PHRASES, type TimerConfig } from './engine'
 
 // Mini-store persistido em localStorage (sem dependências).
@@ -41,19 +42,20 @@ export interface Settings {
   teacher: string
   accent: string
   bgUrl: string
-  logoData: string // vazio: usa public/logo.png
+  logoData: string // vazio: usa o nó da faixa
   sound: SoundStyle
   volume: number // 0..100
   showPhrases: boolean
   phrases: string[]
   lastTimerId: string
+  visual?: number // 2: já passou pela troca de identidade
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   academy: 'TimerBJJ',
   team: '',
   teacher: '',
-  accent: '#11804a',
+  accent: AMARELO,
   bgUrl: '',
   logoData: '',
   sound: 'arena',
@@ -63,6 +65,15 @@ export const DEFAULT_SETTINGS: Settings = {
   lastTimerId: 'tpl-rounds-5',
 }
 
+export const CORES = [AMARELO, VERDE_ANTIGO, '#1d63c4', '#6b3fa0', '#7a4a22', '#b3131f', '#3f474d']
+
+/** Quem nunca personalizou acompanha a cor nova; academia com nome, equipe ou logo mantém a dela. */
+export function migrarCor(s: Settings): Settings {
+  if (s.visual === 2) return s
+  const padrao = s.academy === DEFAULT_SETTINGS.academy && !s.team && !s.logoData
+  return { ...s, visual: 2, accent: padrao && s.accent === VERDE_ANTIGO ? AMARELO : s.accent }
+}
+
 export interface Playlist {
   id: string
   name: string
@@ -70,6 +81,7 @@ export interface Playlist {
 }
 
 const settingsStore = createStore<Settings>('tbjj.settings.v1', DEFAULT_SETTINGS, true)
+settingsStore.set(migrarCor(settingsStore.get()))
 const timersStore = createStore<TimerConfig[]>('tbjj.timers.v1', [], false)
 const playlistsStore = createStore<Playlist[]>('tbjj.playlists.v1', [], false)
 
@@ -110,7 +122,7 @@ export function usePlaylists() {
 }
 
 export function resetAll() {
-  settingsStore.set(DEFAULT_SETTINGS)
+  settingsStore.set(migrarCor(DEFAULT_SETTINGS))
   timersStore.set([])
   playlistsStore.set([])
 }

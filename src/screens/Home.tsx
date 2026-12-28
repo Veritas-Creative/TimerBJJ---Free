@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '../components/icons'
-import { Brand } from '../components/ui'
+import { Brand, No } from '../components/ui'
 import { TEMPLATES, TYPE_LABEL, buildPhases, formatTime, totalSeconds } from '../lib/engine'
 import { useInstall } from '../lib/install'
 import { LANGS, lang, setLang, tr, type Lang } from '../lib/i18n'
@@ -60,6 +60,7 @@ export default function Home() {
       </aside>
 
       <section className="hero">
+        <No className="hero-no" />
         <span className="hero-kicker">{tr('Pronto para treinar')}</span>
         <h1 className="hero-title">{tr(last.name)}</h1>
         <p className="muted">

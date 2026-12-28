@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { installRemoteControl, trackNavigation, usePath } from './lib/nav'
+import { TINTA, corNoEscuro, sobreACor } from './lib/cor'
 import { DEFAULT_SETTINGS, useSettings } from './lib/storage'
 import Editor from './screens/Editor'
 import Home from './screens/Home'
@@ -53,7 +54,13 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--accent', s.accent)
+    const raiz = document.documentElement.style
+    const texto = sobreACor(s.accent)
+    raiz.setProperty('--accent', s.accent)
+    raiz.setProperty('--on-accent', texto)
+    raiz.setProperty('--accent-ink', corNoEscuro(s.accent))
+    // Cor clara: o nó grande da abertura fica cheio. Cor escura: fica suave, para não brigar com o título.
+    raiz.setProperty('--marca-op', texto === TINTA ? '1' : '0.22')
     document.title = s.academy === DEFAULT_SETTINGS.academy ? pageTitle : `${s.academy} | TimerBJJ`
   }, [s.accent, s.academy])
 
@@ -66,7 +73,7 @@ export default function App() {
 
   const bg = s.bgUrl.trim() ? { backgroundImage: `linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.82)), url("${s.bgUrl.replace(/"/g, '')}")` } : undefined
   return (
-    <div className="app" style={bg}>
+    <div className={`app ${bg ? 'com-fundo' : ''}`} style={bg}>
       <Router path={path} />
     </div>
   )

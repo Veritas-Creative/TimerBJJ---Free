@@ -3,9 +3,7 @@ import { useState } from 'react'
 import { Chips, Page, Stepper } from '../components/ui'
 import { playPhaseStart, unlockAudio } from '../lib/audio'
 import { DEFAULT_PHRASES } from '../lib/engine'
-import { resetAll, useSettings, type SoundStyle } from '../lib/storage'
-
-const COLORS = ['#11804a', '#1d63c4', '#6b3fa0', '#7a4a22', '#b3131f', '#3f474d']
+import { CORES, resetAll, useSettings, type SoundStyle } from '../lib/storage'
 
 export default function Settings() {
   const [s, set] = useSettings()
@@ -39,7 +37,7 @@ export default function Settings() {
       <div className="field">
         <span>{tr('Cor de destaque')}</span>
         <div className="chips">
-          {COLORS.map((c) => (
+          {CORES.map((c) => (
             <button key={c} className={`swatch ${s.accent === c ? 'on' : ''}`} style={{ background: c }} onClick={() => set({ accent: c })} aria-label={`${tr('Cor de destaque')} ${c}`} />
           ))}
         </div>
