@@ -246,18 +246,6 @@ export default function Run({ kind, id }: { kind: 'timer' | 'playlist' | 'tv'; i
         </aside>
       </div>
 
-      {kind === 'tv' && (
-        <a
-          className="run-credit"
-          href="https://www.instagram.com/jamesoliveiramg/"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="@jamesoliveiramg, Instagram"
-        >
-          {tr('Desenvolvido por')} <strong>@jamesoliveiramg</strong>
-        </a>
-      )}
-
       <div className="run-controls">
         <button ref={playRef} className="btn primary big" onClick={running ? pause : start}>
           {running ? tr('Pausar') : state.done ? tr('Reiniciar') : started ? tr('Continuar') : tr('Iniciar')}
@@ -277,6 +265,17 @@ export default function Run({ kind, id }: { kind: 'timer' | 'playlist' | 'tv'; i
         <button className="btn ghost" onClick={goBack}>
           {tr('Sair')}
         </button>
+        {kind === 'tv' && (
+          <a
+            className="run-credit"
+            href="https://www.instagram.com/jamesoliveiramg/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="@jamesoliveiramg, Instagram"
+          >
+            {tr('Desenvolvido por')} <strong>@jamesoliveiramg</strong>
+          </a>
+        )}
       </div>
     </main>
   )

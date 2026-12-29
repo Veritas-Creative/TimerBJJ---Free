@@ -837,40 +837,34 @@ textarea {
   }
 }
 
+/* Assinatura na mesma linha dos botões, encostada na direita */
 .run-credit {
-  position: fixed;
-  right: 1.2rem;
-  bottom: 1rem;
-  z-index: 5;
+  margin-left: auto;
+  align-self: center;
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid #ffffff20;
-  border-radius: 999px;
-  background: #15130a;
-  color: #c4c9cd;
-  font-size: clamp(0.65rem, 0.85vw, 0.82rem);
-  letter-spacing: 0.025em;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
-  backdrop-filter: blur(8px);
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 .run-credit strong {
-  color: #f4f5f6;
+  color: var(--text);
   font-weight: 700;
 }
-.run-credit:hover {
-  color: #fff;
-  border-color: #ffffff55;
-  background: #353020;
+.run-credit:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-@media (max-width: 600px) {
-  /* No celular o selo entra no fim da tela em vez de flutuar sobre os botões */
+@media (max-width: 1000px) {
   .run-credit {
-    position: static;
-    align-self: center;
-    margin-top: 0.8rem;
+    flex: 1 0 100%;
+    justify-content: center;
+    margin: 0;
   }
 }
 
